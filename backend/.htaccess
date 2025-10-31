@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Allow API and existing files to be served normally.
+RewriteRule ^api/ - [L]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Otherwise hand the request to index.php so codes like /abc123 resolve.
+RewriteRule . index.php [L]
